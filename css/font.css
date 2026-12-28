@@ -1,0 +1,6 @@
+/* Copyright (c) 2026 Joshua Chen.
+   SPDX-License-Identifier: AGPL-3.0-or-later */
+
+body { font-family: "Times New Roman", Times, serif; }
+
+h1, p { -webkit-text-stroke: 0.01em currentColor; }

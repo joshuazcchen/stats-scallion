@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+Copyright (c) 2026 Joshua Chen.
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>stats</title>
+	<link rel="stylesheet" href="/css/font.css">
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<main>
+		<h1>
+			<span id="word" class="edit" contenteditable="plaintext-only" spellcheck="false" data-hint="Mass"></span>
+			<span id="joiner" class="edit" contenteditable="plaintext-only" spellcheck="false" data-hint="word"></span>
+			<span id="object" class="edit" contenteditable="plaintext-only" spellcheck="false" data-hint="object"></span>
+		</h1>
+		<p><span id="caption" class="edit" contenteditable="plaintext-only" spellcheck="false" data-hint="subheader"></span></p>
+		<p id="num"><span id="value"></span> <span id="unit" class="edit" contenteditable="plaintext-only" spellcheck="false" data-hint="kg"></span></p>
+		<p id="raw"></p>
+		<div id="settings">
+			<label>start <input id="start" type="number" step="any" value="0"></label>
+			<label>velocity (per second) <input id="rate" type="number" step="any" value="1"></label>
+			<label>decimal places <input id="decimals" type="number" min="0" max="10" step="1" value="2"></label>
+		</div>
+	</main>
+
+	<footer>
+		<div id="editor">
+			click underlined values to change them, then
+			<button id="copy">copy link</button>
+		</div>
+		<a id="own" href="/" hidden>make your own</a>
+	</footer>
+
+	<script type="module" src="/js/main.js"></script>
+</body>
+</html>

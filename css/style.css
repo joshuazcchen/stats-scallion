@@ -1,0 +1,36 @@
+/* Copyright (c) 2026 Joshua Chen.
+   SPDX-License-Identifier: AGPL-3.0-or-later */
+
+:root { color-scheme: light dark; }
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+main { width: 92vw; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 4rem); font-weight: normal; }
+p { margin: 0.5em 0; font-size: 1.4rem; }
+#num { margin-top: 0.4em; font-size: 9vw; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#settings { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-top: 2rem; }
+input, button { font: inherit; }
+input { width: 6em; }
+
+.edit { display: inline-block; min-width: 2ch; border-bottom: 2px dotted GrayText; cursor: text; }
+.edit:empty::before { content: attr(data-hint); color: GrayText; }
+
+footer { margin-top: 3rem; font-size: 1rem; color: GrayText; }
+footer a { color: inherit; }
+[hidden] { display: none !important; }
+
+.digit { display: inline-block; position: relative; clip-path: inset(0); }
+.digit > span { display: inline-block; }
+.digit > span + span { position: absolute; left: 0; top: 0; transform: translateY(-100%); }
+.digit.power { font-size: 0.6em; vertical-align: super; }
+#raw { font-size: 1rem; color: GrayText; font-variant-numeric: tabular-nums; }
