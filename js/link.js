@@ -21,20 +21,15 @@ function from_b64(str) {
 }
 
 function pack(data) {
-	const sec = Math.floor((Date.now() - EPOCH) / 1000);
+	const time = Math.floor((Date.now() - EPOCH) / 1000).toString(36);
 	const slots = FIELDS.map(([key, def]) => (data[key] === def ? "" : data[key] === "" ? BLANK : String(data[key])));
 	while (slots.length && !slots.at(-1)) slots.pop();
-	return [sec.toString(36), ...slots].join(SEP);
+	return slots.length ? time + "~" + to_b64(slots.join(SEP)) : time;
 }
 
-function unpack(text) {
-	if (text.startsWith("{")) return JSON.parse(text);
-	if (text.startsWith("[")) {
-		const [w, c, u, s, r, d, o, sec] = JSON.parse(text);
-		return { w, c, u, s, r, d, o, t: EPOCH + sec * 1000 };
-	}
-
-	const [time, ...slots] = text.split(SEP);
+function unpack(blob) {
+	const [time, settings] = blob.split("~");
+	const slots = settings ? from_b64(settings).split(SEP) : [];
 	const data = { t: /^-?[0-9a-z]+$/.test(time) ? EPOCH + parseInt(time, 36) * 1000 : NaN };
 	FIELDS.forEach(([key, def], i) => {
 		const slot = slots[i];
@@ -44,18 +39,17 @@ function unpack(text) {
 	});
 	return data;
 }
-	 
 
 export function make(object, data) {
 	const slug = encodeURIComponent(object.replace(/\s+/g, "_"));
-	return location.origin + "/" + slug + "/" + to_b64(pack(data));
+	return location.origin + "/" + slug + "/" + pack(data);
 }
 
 export function parse(path) {
 	const parts = path.split("/").filter(Boolean);
 	if (parts.length < 2) return null;
 	try {
-		const data = unpack(from_b64(parts.pop()));
+		const data = unpack(parts.pop());
 		if (![data.s, data.r, data.t].every(Number.isFinite)) return null;
 		const object = decodeURIComponent(parts.join("/")).replace(/_/g, " ");
 		return { object, data };
