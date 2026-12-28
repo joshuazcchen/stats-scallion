@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Joshua Chen.
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 export const DEFAULT_OBJECT = "scallions";
 
